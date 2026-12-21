@@ -856,7 +856,7 @@ button {
 
 .lang-ledger__row {
   display: grid;
-  grid-template-columns: 7rem 4rem minmax(0, 1fr);
+  grid-template-columns: 8.5rem 8.5rem minmax(0, 1fr);
   column-gap: var(--s-4);
   padding-block: var(--s-2);
   border-bottom: 1px solid var(--border);
@@ -872,12 +872,14 @@ button {
 
 .lang-ledger__name {
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .lang-ledger__level {
   font-family: var(--font-mono);
   font-size: var(--text-sm);
   padding-top: 1px;
+  white-space: nowrap;
 }
 
 .lang-ledger__note {
@@ -1100,7 +1102,8 @@ button {
   }
 
   .lang-ledger__row {
-    grid-template-columns: 6rem minmax(0, 1fr);
+    grid-template-columns: 8rem minmax(0, 1fr);
+    row-gap: var(--s-1);
   }
 
   .lang-ledger__note {

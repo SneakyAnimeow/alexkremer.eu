@@ -366,7 +366,7 @@ export function renderApp(state: RenderState): string {
                 <p class="ledger-row__role">${esc(c.education.matura.school)}</p>
                 ${stackItems(
                   c.education.matura.results
-                    .map((r) => `${r.subject} ${r.part.toLowerCase()} ${r.score}`)
+                    .map((r) => `${r.subject} ${r.part} ${r.score}`)
                     .join(' · '),
                 )}
               </div>
