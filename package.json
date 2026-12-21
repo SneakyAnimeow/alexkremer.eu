@@ -1,0 +1,22 @@
+{
+  "name": "alexkremer.eu",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Placeholder website for Alex Kremer.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/instrument-serif": "^5.3.1"
+  },
+  "devDependencies": {
+    "vite": "^8.4.5"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
+
