@@ -37,7 +37,11 @@ export const pl: SiteContent = {
       { label: 'Główny stack', value: 'C# / .NET 10, Java 21, TypeScript, React, Angular' },
       { label: 'Lokalizacja', value: 'Okolice Getyngi, Niemcy (CET / CEST)' },
       { label: 'Dostępność', value: 'Zdalnie w Europie lub na miejscu w Niemczech' },
-      { label: 'Języki', value: 'Polski (ojczysty), Angielski (C1), Niemiecki (A1)' },
+      {
+        label: 'Języki',
+        value: 'Polski (ojczysty), Angielski (C1), Niemiecki (A1)',
+        flags: ['/flags/pl.svg', '/flags/gb.svg', '/flags/de.svg'],
+      },
     ],
   },
   work: {
@@ -53,7 +57,11 @@ export const pl: SiteContent = {
       facts: [
         { value: '5 repozytoriów', label: 'Backend, web SPA, mobile PWA, wydania, strona' },
         { value: '.NET 10 + React 19', label: 'Typowany klient OpenAPI-TS i EF Core 10' },
-        { value: 'EN · DE · PL', label: 'Sprawdzane przez TypeScript tłumaczenia' },
+        {
+          value: 'EN · DE · PL',
+          label: 'Sprawdzane przez TypeScript tłumaczenia',
+          flags: ['/flags/gb.svg', '/flags/de.svg', '/flags/pl.svg'],
+        },
         { value: 'amd64 / arm64', label: 'Jednokontenerowy obraz Kestrel w Dockerze' },
       ],
       tabsLabel: 'Architektura HireMe',
@@ -352,9 +360,9 @@ export const pl: SiteContent = {
     },
     languagesTitle: 'Języki obce',
     languages: [
-      { name: 'Polski', level: 'Ojczysty', note: 'Język ojczysty' },
-      { name: 'Angielski', level: 'C1', note: 'Biegłość zawodowa w mowie, piśmie i dokumentacji technicznej' },
-      { name: 'Niemiecki', level: 'A1', note: 'Aktywna nauka z myślą o pracy i życiu w Niemczech' },
+      { name: 'Polski', flag: '/flags/pl.svg', level: 'Ojczysty', note: 'Język ojczysty' },
+      { name: 'Angielski', flag: '/flags/gb.svg', level: 'C1', note: 'Biegłość zawodowa w mowie, piśmie i dokumentacji technicznej' },
+      { name: 'Niemiecki', flag: '/flags/de.svg', level: 'A1', note: 'Aktywna nauka z myślą o pracy i życiu w Niemczech' },
     ],
   },
   contact: {
@@ -376,6 +384,6 @@ export const pl: SiteContent = {
     copyright: '© 2026 Aleksander Kremer',
     location: 'Okolice Getyngi, DE',
     updated: 'Aktualizacja: gru 2026',
-    backToTop: 'Do góry ↑',
+    backToTop: 'Do góry',
   },
 };

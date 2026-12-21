@@ -37,7 +37,11 @@ export const en: SiteContent = {
       { label: 'Core stack', value: 'C# / .NET 10, Java 21, TypeScript, React, Angular' },
       { label: 'Location', value: 'Göttingen Area, Germany (CET / CEST)' },
       { label: 'Availability', value: 'Remote across Europe or on-site in Germany' },
-      { label: 'Languages', value: 'Polish (native), English (C1), German (A1)' },
+      {
+        label: 'Languages',
+        value: 'Polish (native), English (C1), German (A1)',
+        flags: ['/flags/pl.svg', '/flags/gb.svg', '/flags/de.svg'],
+      },
     ],
   },
   work: {
@@ -53,7 +57,11 @@ export const en: SiteContent = {
       facts: [
         { value: '5 repos', label: 'Backend, web SPA, mobile PWA, releases, site' },
         { value: '.NET 10 + React 19', label: 'Typed OpenAPI-TS client & EF Core 10' },
-        { value: 'EN · DE · PL', label: 'Compile-time checked i18n across apps' },
+        {
+          value: 'EN · DE · PL',
+          label: 'Compile-time checked i18n across apps',
+          flags: ['/flags/gb.svg', '/flags/de.svg', '/flags/pl.svg'],
+        },
         { value: 'amd64 / arm64', label: 'Single-container Kestrel Docker image' },
       ],
       tabsLabel: 'HireMe architecture',
@@ -352,9 +360,9 @@ export const en: SiteContent = {
     },
     languagesTitle: 'Spoken languages',
     languages: [
-      { name: 'Polish', level: 'Native', note: 'Mother tongue' },
-      { name: 'English', level: 'C1', note: 'Fluent across speaking, reading, listening, and technical writing' },
-      { name: 'German', level: 'A1', note: 'Actively studying for work and life in Germany' },
+      { name: 'Polish', flag: '/flags/pl.svg', level: 'Native', note: 'Mother tongue' },
+      { name: 'English', flag: '/flags/gb.svg', level: 'C1', note: 'Fluent across speaking, reading, listening, and technical writing' },
+      { name: 'German', flag: '/flags/de.svg', level: 'A1', note: 'Actively studying for work and life in Germany' },
     ],
   },
   contact: {
@@ -376,6 +384,6 @@ export const en: SiteContent = {
     copyright: '© 2026 Alex Kremer',
     location: 'Göttingen Area, DE',
     updated: 'Updated Dec 2026',
-    backToTop: 'Top ↑',
+    backToTop: 'Top',
   },
 };

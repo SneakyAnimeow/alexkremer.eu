@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20">
+  <clipPath id="gb-triangles">
+    <path d="M15 10h15v10zv10H15zH0V10zV0h15z" />
+  </clipPath>
+  <path fill="#012169" d="M0 0h30v20H0z" />
+  <path fill="none" stroke="#fff" stroke-width="4" d="M0 0l30 20M30 0L0 20" />
+  <path fill="none" stroke="#c8102e" stroke-width="2.2" clip-path="url(#gb-triangles)" d="M0 0l30 20M30 0L0 20" />
+  <path fill="none" stroke="#fff" stroke-width="6" d="M15 0v20M0 10h30" />
+  <path fill="none" stroke="#c8102e" stroke-width="4" d="M15 0v20M0 10h30" />
+</svg>

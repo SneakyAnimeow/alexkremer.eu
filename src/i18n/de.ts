@@ -37,7 +37,11 @@ export const de: SiteContent = {
       { label: 'Kern-Stack', value: 'C# / .NET 10, Java 21, TypeScript, React, Angular' },
       { label: 'Standort', value: 'Raum Göttingen, Deutschland (MEZ / MESZ)' },
       { label: 'Verfügbarkeit', value: 'Remote in Europa oder vor Ort in Deutschland' },
-      { label: 'Sprachen', value: 'Polnisch (Muttersprache), Englisch (C1), Deutsch (A1)' },
+      {
+        label: 'Sprachen',
+        value: 'Polnisch (Muttersprache), Englisch (C1), Deutsch (A1)',
+        flags: ['/flags/pl.svg', '/flags/gb.svg', '/flags/de.svg'],
+      },
     ],
   },
   work: {
@@ -53,7 +57,11 @@ export const de: SiteContent = {
       facts: [
         { value: '5 Repos', label: 'Backend, Web-SPA, Mobile PWA, Releases, Website' },
         { value: '.NET 10 + React 19', label: 'Typisierter OpenAPI-TS-Client & EF Core 10' },
-        { value: 'EN · DE · PL', label: 'Typgeprüfte Mehrsprachigkeit in allen Apps' },
+        {
+          value: 'EN · DE · PL',
+          label: 'Typgeprüfte Mehrsprachigkeit in allen Apps',
+          flags: ['/flags/gb.svg', '/flags/de.svg', '/flags/pl.svg'],
+        },
         { value: 'amd64 / arm64', label: 'Single-Container Kestrel Docker-Image' },
       ],
       tabsLabel: 'HireMe-Architektur',
@@ -352,9 +360,9 @@ export const de: SiteContent = {
     },
     languagesTitle: 'Sprachkenntnisse',
     languages: [
-      { name: 'Polnisch', level: 'Muttersprache', note: 'Muttersprache' },
-      { name: 'Englisch', level: 'C1', note: 'Fließend in Wort, Schrift und technischer Dokumentation' },
-      { name: 'Deutsch', level: 'A1', note: 'Aktives Lernen für Arbeit und Alltag in Deutschland' },
+      { name: 'Polnisch', flag: '/flags/pl.svg', level: 'Muttersprache', note: 'Muttersprache' },
+      { name: 'Englisch', flag: '/flags/gb.svg', level: 'C1', note: 'Fließend in Wort, Schrift und technischer Dokumentation' },
+      { name: 'Deutsch', flag: '/flags/de.svg', level: 'A1', note: 'Aktives Lernen für Arbeit und Alltag in Deutschland' },
     ],
   },
   contact: {
@@ -376,6 +384,6 @@ export const de: SiteContent = {
     copyright: '© 2026 Alex Kremer',
     location: 'Raum Göttingen, DE',
     updated: 'Stand Dez. 2026',
-    backToTop: 'Nach oben ↑',
+    backToTop: 'Nach oben',
   },
 };

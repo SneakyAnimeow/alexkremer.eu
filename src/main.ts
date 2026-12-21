@@ -139,16 +139,17 @@ async function copyEmailToClipboard(button: HTMLButtonElement): Promise<void> {
 
   const defaultLabel = button.dataset.labelDefault ?? '';
   const copiedLabel = button.dataset.labelCopied ?? '';
+  const label = button.querySelector<HTMLElement>('[data-copy-label]');
 
   button.classList.add('is-copied');
-  button.textContent = copiedLabel;
+  if (label) label.textContent = copiedLabel;
 
   const existingTimer = Number(button.dataset.copyTimer ?? '0');
   if (existingTimer) window.clearTimeout(existingTimer);
 
   const timer = window.setTimeout(() => {
     button.classList.remove('is-copied');
-    button.textContent = defaultLabel;
+    if (label) label.textContent = defaultLabel;
     delete button.dataset.copyTimer;
   }, 2000);
 

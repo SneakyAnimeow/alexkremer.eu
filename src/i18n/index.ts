@@ -5,10 +5,16 @@ import type { Locale, SiteContent } from './types';
 
 export type { Locale, SiteContent };
 
-export const SUPPORTED_LOCALES: readonly { code: Locale; short: string; native: string; path: string }[] = [
-  { code: 'en', short: 'EN', native: 'English', path: '/' },
-  { code: 'de', short: 'DE', native: 'Deutsch', path: '/de/' },
-  { code: 'pl', short: 'PL', native: 'Polski', path: '/pl/' },
+export const SUPPORTED_LOCALES: readonly {
+  code: Locale;
+  short: string;
+  native: string;
+  path: string;
+  flag: string;
+}[] = [
+  { code: 'en', short: 'EN', native: 'English', path: '/', flag: '/flags/gb.svg' },
+  { code: 'de', short: 'DE', native: 'Deutsch', path: '/de/', flag: '/flags/de.svg' },
+  { code: 'pl', short: 'PL', native: 'Polski', path: '/pl/', flag: '/flags/pl.svg' },
 ] as const;
 
 export const CONTENT_BY_LOCALE: Record<Locale, SiteContent> = {

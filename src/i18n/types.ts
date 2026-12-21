@@ -17,6 +17,7 @@ export interface NavLabels {
 export interface MetaFact {
   label: string;
   value: string;
+  flags?: readonly string[];
 }
 
 export interface CaseStudyTab {
@@ -61,6 +62,7 @@ export interface StackRow {
 
 export interface SpokenLanguage {
   name: string;
+  flag: string;
   level: string;
   note: string;
 }
@@ -101,7 +103,7 @@ export interface SiteContent {
       title: string;
       subtitle: string;
       summary: string;
-      facts: readonly { value: string; label: string }[];
+      facts: readonly { value: string; label: string; flags?: readonly string[] }[];
       tabsLabel: string;
       tabs: readonly CaseStudyTab[];
       primaryLinks: readonly { label: string; href: string }[];
