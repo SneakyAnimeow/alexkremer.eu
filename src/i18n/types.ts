@@ -158,7 +158,6 @@ export interface SiteContent {
     copyright: string;
     location: string;
     updated: string;
-    colophon: string;
     backToTop: string;
   };
 }

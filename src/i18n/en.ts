@@ -29,13 +29,13 @@ export const en: SiteContent = {
   },
   hero: {
     kicker: 'Full-stack software developer · .NET, Java & AI',
-    lead: 'I build and modernize .NET and Java backends, TypeScript web apps, and practical AI tooling. Five years of commercial work, based in Bielsko-Biała, Poland, and available for remote and on-site roles in Germany.',
+    lead: 'I build and modernize .NET and Java backends, TypeScript web apps, and practical AI tooling. Five years of commercial work, based in the Göttingen Area, Germany, and available for remote and on-site roles.',
     emailCta: 'Email me',
     copyEmail: 'Copy address',
     copiedEmail: 'Copied',
     facts: [
       { label: 'Core stack', value: 'C# / .NET 10, Java 21, TypeScript, React, Angular' },
-      { label: 'Location', value: 'Bielsko-Biała, Poland (CET / CEST)' },
+      { label: 'Location', value: 'Göttingen Area, Germany (CET / CEST)' },
       { label: 'Availability', value: 'Remote across Europe or on-site in Germany' },
       { label: 'Languages', value: 'Polish (native), English (C1), German (A1)' },
     ],
@@ -364,7 +364,7 @@ export const en: SiteContent = {
     body: 'I am available for full-stack, backend (.NET / Java), and AI engineering roles — remote across Europe or on-site and hybrid in Germany. If you are hiring or want to discuss a project, write directly.',
     copyEmail: 'Copy address',
     copiedEmail: 'Copied',
-    availability: 'Bielsko-Biała, Poland (CET / CEST) · EU citizen · No visa sponsorship required in Germany.',
+    availability: 'Göttingen Area, Germany (CET / CEST) · EU citizen · No visa sponsorship required.',
     elsewhere: [
       { label: 'GitHub', handle: 'github.com/SneakyAnimeow', href: 'https://github.com/SneakyAnimeow' },
       { label: 'HireMeOrganisation', handle: 'github.com/HireMeOrganisation', href: 'https://github.com/HireMeOrganisation' },
@@ -374,9 +374,8 @@ export const en: SiteContent = {
   },
   footer: {
     copyright: '© 2026 Alex Kremer',
-    location: 'Bielsko-Biała, PL',
+    location: 'Göttingen Area, DE',
     updated: 'Updated Dec 2026',
-    colophon: 'Set in IBM Plex Sans & IBM Plex Mono · Built with TypeScript & Vite',
     backToTop: 'Top ↑',
   },
 };

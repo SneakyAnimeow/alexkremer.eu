@@ -29,13 +29,13 @@ export const de: SiteContent = {
   },
   hero: {
     kicker: 'Full-Stack-Softwareentwickler · .NET, Java & KI',
-    lead: 'Ich entwickle und modernisiere .NET- und Java-Backends, TypeScript-Webanwendungen und praxisnahe KI-Werkzeuge. Fünf Jahre Berufserfahrung, wohnhaft in Bielsko-Biała, Polen, verfügbar für Remote- und Vor-Ort-Rollen in Deutschland.',
+    lead: 'Ich entwickle und modernisiere .NET- und Java-Backends, TypeScript-Webanwendungen und praxisnahe KI-Werkzeuge. Fünf Jahre Berufserfahrung, wohnhaft im Raum Göttingen, Deutschland, verfügbar für Remote- und Vor-Ort-Rollen.',
     emailCta: 'E-Mail schreiben',
     copyEmail: 'Adresse kopieren',
     copiedEmail: 'Kopiert',
     facts: [
       { label: 'Kern-Stack', value: 'C# / .NET 10, Java 21, TypeScript, React, Angular' },
-      { label: 'Standort', value: 'Bielsko-Biała, Polen (MEZ / MESZ)' },
+      { label: 'Standort', value: 'Raum Göttingen, Deutschland (MEZ / MESZ)' },
       { label: 'Verfügbarkeit', value: 'Remote in Europa oder vor Ort in Deutschland' },
       { label: 'Sprachen', value: 'Polnisch (Muttersprache), Englisch (C1), Deutsch (A1)' },
     ],
@@ -364,7 +364,7 @@ export const de: SiteContent = {
     body: 'Ich bin verfügbar für Positionen in Full-Stack-, Backend- (.NET / Java) oder AI-Engineering — remote in Europa sowie vor Ort oder hybrid in Deutschland. Bei Interesse an einer Zusammenarbeit schreibe mir gerne direkt.',
     copyEmail: 'Adresse kopieren',
     copiedEmail: 'Kopiert',
-    availability: 'Bielsko-Biała, Polen (MEZ / MESZ) · EU-Bürger · Keine Arbeitserlaubnis oder Visumssponsoring in Deutschland erforderlich.',
+    availability: 'Raum Göttingen, Deutschland (MEZ / MESZ) · EU-Bürger · Keine Arbeitserlaubnis oder Visumssponsoring erforderlich.',
     elsewhere: [
       { label: 'GitHub', handle: 'github.com/SneakyAnimeow', href: 'https://github.com/SneakyAnimeow' },
       { label: 'HireMeOrganisation', handle: 'github.com/HireMeOrganisation', href: 'https://github.com/HireMeOrganisation' },
@@ -374,9 +374,8 @@ export const de: SiteContent = {
   },
   footer: {
     copyright: '© 2026 Alex Kremer',
-    location: 'Bielsko-Biała, PL',
+    location: 'Raum Göttingen, DE',
     updated: 'Stand Dez. 2026',
-    colophon: 'Gesetzt in IBM Plex Sans & IBM Plex Mono · Entwickelt mit TypeScript & Vite',
     backToTop: 'Nach oben ↑',
   },
 };

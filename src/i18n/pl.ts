@@ -29,13 +29,13 @@ export const pl: SiteContent = {
   },
   hero: {
     kicker: 'Full-stack software developer · .NET, Java i AI',
-    lead: 'Buduję i modernizuję backendy w .NET i Javie, aplikacje webowe w TypeScript oraz praktyczne narzędzia AI. Pięć lat komercyjnej praktyki, Bielsko-Biała, dostępny zdalnie i stacjonarnie w Niemczech.',
+    lead: 'Buduję i modernizuję backendy w .NET i Javie, aplikacje webowe w TypeScript oraz praktyczne narzędzia AI. Pięć lat komercyjnej praktyki, okolice Getyngi (Niemcy), dostępny do pracy zdalnej i stacjonarnej.',
     emailCta: 'Napisz e-mail',
     copyEmail: 'Kopiuj adres',
     copiedEmail: 'Skopiowano',
     facts: [
       { label: 'Główny stack', value: 'C# / .NET 10, Java 21, TypeScript, React, Angular' },
-      { label: 'Lokalizacja', value: 'Bielsko-Biała, Polska (CET / CEST)' },
+      { label: 'Lokalizacja', value: 'Okolice Getyngi, Niemcy (CET / CEST)' },
       { label: 'Dostępność', value: 'Zdalnie w Europie lub na miejscu w Niemczech' },
       { label: 'Języki', value: 'Polski (ojczysty), Angielski (C1), Niemiecki (A1)' },
     ],
@@ -364,7 +364,7 @@ export const pl: SiteContent = {
     body: 'Jestem dostępny do ról Full-Stack, Backend (.NET / Java) oraz AI Engineer — zdalnie w Europie albo stacjonarnie i hybrydowo w Niemczech. Jeśli rekrutujesz lub chcesz porozmawiać o projekcie, napisz bezpośrednio.',
     copyEmail: 'Kopiuj adres',
     copiedEmail: 'Skopiowano',
-    availability: 'Bielsko-Biała, Polska (CET / CEST) · Obywatelstwo UE · Praca w Niemczech bez pozwolenia na pracę ani sponsoringu wizowego.',
+    availability: 'Okolice Getyngi, Niemcy (CET / CEST) · Obywatelstwo UE · Praca w Niemczech bez pozwolenia na pracę ani sponsoringu wizowego.',
     elsewhere: [
       { label: 'GitHub', handle: 'github.com/SneakyAnimeow', href: 'https://github.com/SneakyAnimeow' },
       { label: 'HireMeOrganisation', handle: 'github.com/HireMeOrganisation', href: 'https://github.com/HireMeOrganisation' },
@@ -374,9 +374,8 @@ export const pl: SiteContent = {
   },
   footer: {
     copyright: '© 2026 Aleksander Kremer',
-    location: 'Bielsko-Biała, PL',
+    location: 'Okolice Getyngi, DE',
     updated: 'Aktualizacja: gru 2026',
-    colophon: 'Skład: IBM Plex Sans i IBM Plex Mono · TypeScript i Vite',
     backToTop: 'Do góry ↑',
   },
 };

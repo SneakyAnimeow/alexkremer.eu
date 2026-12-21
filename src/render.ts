@@ -419,7 +419,6 @@ export function renderApp(state: RenderState): string {
             <span class="footer__copy">${esc(c.footer.copyright)}</span> · ${esc(c.footer.location)} ·
             <span data-local-time>${esc(localTime)}</span> · ${esc(c.footer.updated)}
           </p>
-          <p class="footer__meta">${esc(c.footer.colophon)}</p>
         </div>
         <div class="footer__right">
           ${renderLangButtons(c.locale, c.nav.languageLabel)}

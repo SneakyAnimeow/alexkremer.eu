@@ -26,10 +26,10 @@ let activeTab = 'ai-pipeline';
 let mobileMenuOpen = false;
 let scrollSpyCleanup: (() => void) | null = null;
 
-function formatPolandTime(): string {
+function formatLocalTime(): string {
   try {
     return new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Europe/Warsaw',
+      timeZone: 'Europe/Berlin',
       hour: '2-digit',
       minute: '2-digit',
       timeZoneName: 'short',
@@ -112,7 +112,7 @@ function render(): void {
     theme: currentTheme,
     activeTab,
     mobileMenuOpen,
-    localTime: formatPolandTime(),
+    localTime: formatLocalTime(),
   });
 
   syncDocumentHead(currentLocale);
@@ -239,7 +239,7 @@ window.addEventListener('keydown', (event) => {
 window.setInterval(() => {
   const clockEl = appRoot.querySelector<HTMLElement>('[data-local-time]');
   if (clockEl) {
-    clockEl.textContent = formatPolandTime();
+    clockEl.textContent = formatLocalTime();
   }
 }, 30_000);
 
