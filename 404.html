@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 — Page not found · Alex Kremer</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#F7F6F3" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem('alexkremer.theme');
+          const theme =
+            saved === 'dark' || saved === 'light'
+              ? saved
+              : matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body>
+    <main class="container not-found">
+      <header>
+        <a class="brand" href="/">Alex Kremer</a>
+      </header>
+
+      <section aria-labelledby="not-found-heading">
+        <p class="not-found__code">404</p>
+        <h1 class="not-found__title" id="not-found-heading">Page not found</h1>
+        <p class="not-found__body">
+          The page you requested does not exist at this address. Choose a language below to return to the portfolio.
+        </p>
+        <nav class="not-found__links" aria-label="Return home">
+          <a class="link link--accent" href="/">English (/)</a>
+          <a class="link" href="/de/">Deutsch (/de/)</a>
+          <a class="link" href="/pl/">Polski (/pl/)</a>
+        </nav>
+      </section>
+
+      <footer class="footer__meta">
+        <span>alexkremer.eu</span>
+      </footer>
+    </main>
+    <script type="module" src="/src/not-found.ts"></script>
+  </body>
+</html>

@@ -10,6 +10,7 @@ export default defineConfig({
         en: fileURLToPath(new URL('./index.html', import.meta.url)),
         de: fileURLToPath(new URL('./de/index.html', import.meta.url)),
         pl: fileURLToPath(new URL('./pl/index.html', import.meta.url)),
+        notFound: fileURLToPath(new URL('./404.html', import.meta.url)),
       },
     },
   },

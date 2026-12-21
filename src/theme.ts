@@ -21,7 +21,7 @@ export function applyTheme(theme: Theme, persist = false): void {
 
   const metaTheme = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
   if (metaTheme) {
-    metaTheme.content = theme === 'dark' ? '#0b0f17' : '#f7f8fa';
+    metaTheme.content = theme === 'dark' ? '#111113' : '#F7F6F3';
   }
 
   if (persist) {

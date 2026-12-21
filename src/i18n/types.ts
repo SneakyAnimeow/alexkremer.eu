@@ -2,10 +2,9 @@ export type Locale = 'en' | 'de' | 'pl';
 
 export interface NavLabels {
   skipToContent: string;
-  about: string;
+  work: string;
   experience: string;
-  projects: string;
-  skills: string;
+  stack: string;
   education: string;
   contact: string;
   languageLabel: string;
@@ -15,104 +14,58 @@ export interface NavLabels {
   menuClose: string;
 }
 
-export interface SnapshotItem {
+export interface MetaFact {
   label: string;
   value: string;
-  href?: string;
 }
 
-export interface PillarItem {
-  index: string;
-  title: string;
-  description: string;
-  tags: readonly string[];
-}
-
-export interface ExperienceGroup {
-  label?: string;
-  text: string;
-}
-
-export interface ExperienceEntry {
-  id: string;
-  role: string;
-  company: string;
-  period: string;
-  duration?: string;
-  location: string;
-  type: 'commercial' | 'internship';
-  typeLabel: string;
-  summary: string;
-  highlights: readonly ExperienceGroup[];
-  stack: readonly string[];
-}
-
-export interface FlagshipTab {
+export interface CaseStudyTab {
   id: string;
   label: string;
   headline: string;
   points: readonly string[];
-  stack: readonly string[];
+  stack: string;
 }
 
-export interface FlagshipLink {
-  label: string;
-  href: string;
-  primary?: boolean;
-}
-
-export interface FlagshipProject {
-  badge: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  metrics: readonly { value: string; label: string }[];
-  tabs: readonly FlagshipTab[];
-  links: readonly FlagshipLink[];
-  repoLinks: readonly { name: string; role: string; href: string }[];
-}
-
-export interface ProjectCard {
+export interface ProjectItem {
   id: string;
-  name: string;
-  eyebrow: string;
-  year: string;
-  summary: string;
-  highlights: readonly string[];
-  stack: readonly string[];
-  links: readonly { label: string; href: string }[];
-}
-
-export interface CompactRepo {
-  name: string;
-  summary: string;
-  stack: readonly string[];
-  links: readonly { label: string; href: string }[];
-}
-
-export interface SkillCategory {
+  meta: string;
   title: string;
-  subtitle: string;
-  items: readonly string[];
+  summary: string;
+  outcome: string;
+  links: readonly { label: string; href: string }[];
+}
+
+export interface ExperienceHighlight {
+  label?: string;
+  text: string;
+}
+
+export interface ExperienceItem {
+  id: string;
+  period: string;
+  duration: string;
+  location: string;
+  type: 'commercial' | 'internship';
+  role: string;
+  company: string;
+  summary: string;
+  highlights: readonly ExperienceHighlight[];
+  stack: string;
+}
+
+export interface StackRow {
+  category: string;
+  items: string;
 }
 
 export interface SpokenLanguage {
   name: string;
   level: string;
   note: string;
-  fillPercent: number;
 }
 
-export interface EducationEntry {
-  title: string;
-  institution: string;
-  period: string;
-  eqf: string;
-  location: string;
-  details: readonly { title: string; text: string }[];
-}
-
-export interface MaturaResult {
+export interface MaturaRow {
   subject: string;
   part: string;
   score: string;
@@ -123,7 +76,6 @@ export interface SiteContent {
   htmlLang: string;
   path: string;
   name: string;
-  monogram: string;
   email: string;
   meta: {
     title: string;
@@ -133,80 +85,83 @@ export interface SiteContent {
   };
   nav: NavLabels;
   hero: {
-    status: string;
-    eyebrow: string;
-    headlinePrefix: string;
-    headlineAccent: string;
+    kicker: string;
     lead: string;
-    primaryCta: string;
+    emailCta: string;
     copyEmail: string;
     copiedEmail: string;
-    secondaryCta: string;
-    snapshotTitle: string;
-    snapshotItems: readonly SnapshotItem[];
+    facts: readonly MetaFact[];
   };
-  about: {
-    eyebrow: string;
+  work: {
+    index: string;
     title: string;
-    intro: string;
-    pillars: readonly PillarItem[];
+    note: string;
+    caseStudy: {
+      meta: string;
+      title: string;
+      subtitle: string;
+      summary: string;
+      facts: readonly { value: string; label: string }[];
+      tabsLabel: string;
+      tabs: readonly CaseStudyTab[];
+      primaryLinks: readonly { label: string; href: string }[];
+      reposLabel: string;
+      repoLinks: readonly { label: string; href: string }[];
+    };
+    projects: readonly ProjectItem[];
+    archiveNote: string;
+    archiveLinkLabel: string;
   };
   experience: {
-    eyebrow: string;
+    index: string;
     title: string;
-    intro: string;
+    note: string;
     filterAll: string;
     filterCommercial: string;
     filterInternships: string;
-    entries: readonly ExperienceEntry[];
+    entries: readonly ExperienceItem[];
   };
-  projects: {
-    eyebrow: string;
+  stack: {
+    index: string;
     title: string;
-    intro: string;
-    flagship: FlagshipProject;
-    selectedTitle: string;
-    cards: readonly ProjectCard[];
-    moreTitle: string;
-    moreRepos: readonly CompactRepo[];
-    viewAllGitHub: string;
-  };
-  skills: {
-    eyebrow: string;
-    title: string;
-    intro: string;
-    categories: readonly SkillCategory[];
+    note: string;
+    rows: readonly StackRow[];
   };
   education: {
-    eyebrow: string;
+    index: string;
     title: string;
-    vocational: EducationEntry;
-    matura: {
+    note: string;
+    vocational: {
+      meta: string;
       title: string;
-      institution: string;
-      period: string;
-      eqf: string;
+      school: string;
+      summary: string;
+    };
+    matura: {
+      meta: string;
+      title: string;
+      school: string;
       note: string;
-      results: readonly MaturaResult[];
+      results: readonly MaturaRow[];
     };
     languagesTitle: string;
-    languagesSubtitle: string;
-    spokenLanguages: readonly SpokenLanguage[];
+    languages: readonly SpokenLanguage[];
   };
   contact: {
-    eyebrow: string;
+    index: string;
     title: string;
+    note: string;
     body: string;
-    emailLabel: string;
-    sendEmail: string;
     copyEmail: string;
     copiedEmail: string;
-    profilesLabel: string;
-    availabilityNote: string;
+    availability: string;
+    elsewhere: readonly { label: string; handle: string; href: string }[];
   };
   footer: {
     copyright: string;
-    privacyNote: string;
+    location: string;
+    updated: string;
+    colophon: string;
     backToTop: string;
   };
 }
