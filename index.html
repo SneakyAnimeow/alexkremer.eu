@@ -3,87 +3,95 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Alex Kremer — Coming Soon</title>
+    <title>Alex Kremer — Full-Stack Software Developer (Java, .NET &amp; AI)</title>
     <meta
       name="description"
-      content="The personal website of Alex Kremer is coming soon."
+      content="Portfolio of Alex Kremer — Full-Stack Software Developer specializing in .NET, Java, TypeScript, enterprise modernization, AI pipelines, and developer tooling. Available for remote and on-site roles in Germany."
     />
-    <meta name="theme-color" content="#f2ede4" />
-    <meta property="og:title" content="Alex Kremer — Coming Soon" />
-    <meta property="og:description" content="A new website is on its way." />
+    <meta name="theme-color" content="#f7f8fa" />
+    <link rel="canonical" href="https://alexkremer.eu/" />
+    <link rel="alternate" hreflang="en" href="https://alexkremer.eu/" />
+    <link rel="alternate" hreflang="de" href="https://alexkremer.eu/de/" />
+    <link rel="alternate" hreflang="pl" href="https://alexkremer.eu/pl/" />
+    <link rel="alternate" hreflang="x-default" href="https://alexkremer.eu/" />
+    <meta property="og:title" content="Alex Kremer — Full-Stack Software Developer" />
+    <meta
+      property="og:description"
+      content="5+ years shipping .NET, Java, React/Angular, AI pipelines, and open-source developer tooling. Open to remote &amp; on-site roles in Germany."
+    />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://alexkremer.eu/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="de_DE" />
+    <meta property="og:locale:alternate" content="pl_PL" />
+    <meta name="twitter:card" content="summary" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem('alexkremer.theme');
+          const theme =
+            saved === 'dark' || saved === 'light'
+              ? saved
+              : matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+        } catch {}
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Alex Kremer",
+        "alternateName": "Aleksander Kremer",
+        "jobTitle": "Full-Stack Software Developer",
+        "url": "https://alexkremer.eu/",
+        "email": "mailto:contact@alexkremer.eu",
+        "sameAs": [
+          "https://github.com/SneakyAnimeow",
+          "https://github.com/HireMeOrganisation",
+          "https://www.linkedin.com/in/alex-kremer-dev/"
+        ],
+        "knowsAbout": [
+          "C#",
+          ".NET",
+          "ASP.NET Core",
+          "Java",
+          "Spring Boot",
+          "TypeScript",
+          "React",
+          "Angular",
+          "PostgreSQL",
+          "Model Context Protocol",
+          "ANTLR4",
+          "Roslyn Source Generators"
+        ]
+      }
+    </script>
   </head>
   <body>
-    <div class="page">
-      <div class="ambient ambient--warm" aria-hidden="true"></div>
-      <div class="ambient ambient--sun" aria-hidden="true"></div>
-
-      <header class="site-header">
-        <a class="mark" href="/">
-          AK<span class="sr-only"> — Alex Kremer, home</span>
-        </a>
-        <p class="status">
-          <span class="status__dot" aria-hidden="true"></span>
-          In progress
+    <div id="app"></div>
+    <noscript>
+      <main style="max-width: 720px; margin: 3rem auto; padding: 0 1.25rem; font-family: system-ui, sans-serif; line-height: 1.6;">
+        <h1>Alex Kremer — Full-Stack Software Developer</h1>
+        <p>
+          Full-stack developer with 5+ years of experience in Java, .NET, TypeScript, enterprise modernization,
+          applied AI systems, and open-source developer tooling. Available for remote and on-site roles in Germany.
         </p>
-      </header>
-
-      <main class="hero">
-        <p class="eyebrow reveal reveal--1">
-          <span class="eyebrow__rule" aria-hidden="true"></span>
-          alexkremer.eu
+        <p>
+          Email: <a href="mailto:contact@alexkremer.eu">contact@alexkremer.eu</a><br />
+          GitHub: <a href="https://github.com/SneakyAnimeow">github.com/SneakyAnimeow</a> ·
+          <a href="https://github.com/HireMeOrganisation">github.com/HireMeOrganisation</a><br />
+          LinkedIn: <a href="https://www.linkedin.com/in/alex-kremer-dev/">linkedin.com/in/alex-kremer-dev</a>
         </p>
-
-        <h1 class="title" aria-label="Alex Kremer">
-          <span class="title__line">
-            <span class="title__inner reveal reveal--2">Alex</span>
-          </span>
-          <span class="title__line title__line--shift">
-            <span class="title__inner reveal reveal--3">
-              <em>Kremer</em><span class="title__dot" aria-hidden="true">.</span>
-            </span>
-          </span>
-        </h1>
-
-        <div class="hero__foot">
-          <p class="note reveal reveal--4">
-            A new website is on its way.<br />
-            Come back soon.
-          </p>
-
-          <div class="stamp reveal reveal--5" aria-hidden="true">
-            <svg class="stamp__ring" viewBox="0 0 160 160" role="presentation">
-              <defs>
-                <path
-                  id="stamp-path"
-                  d="M 80,80 m -58,0 a 58,58 0 1,1 116,0 a 58,58 0 1,1 -116,0"
-                />
-              </defs>
-              <circle cx="80" cy="80" r="76" fill="none" stroke="currentColor" stroke-width="1" />
-              <circle cx="80" cy="80" r="45" fill="none" stroke="currentColor" stroke-width="1" />
-              <text class="stamp__text">
-                <textPath href="#stamp-path" startOffset="0">
-                  ALEXKREMER.EU · COMING SOON ·
-                </textPath>
-              </text>
-              <path
-                class="stamp__star"
-                d="M80 61 L86.1 73.9 L99 80 L86.1 86.1 L80 99 L73.9 86.1 L61 80 L73.9 73.9 Z"
-              />
-            </svg>
-          </div>
-        </div>
+        <p>
+          Languages: <a href="/">English</a> · <a href="/de/">Deutsch</a> · <a href="/pl/">Polski</a>
+        </p>
       </main>
-
-      <footer class="site-footer">
-        <span>alexkremer.eu</span>
-        <span class="site-footer__middle">Placeholder</span>
-        <span>© <span id="year">2026</span></span>
-      </footer>
-    </div>
-
-    <script type="module" src="/src/main.js"></script>
+    </noscript>
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

@@ -1,22 +1,26 @@
 {
   "name": "alexkremer.eu",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
-  "description": "Placeholder website for Alex Kremer.",
+  "description": "Personal portfolio website for Alex Kremer (Aleksander Kremer) in English, German, and Polish.",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource/instrument-serif": "^5.3.1"
+    "@fontsource-variable/inter": "^5.2.8",
+    "@fontsource-variable/jetbrains-mono": "^5.2.8",
+    "@fontsource-variable/space-grotesk": "^5.2.10"
   },
   "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^6.0.2",
     "vite": "^8.4.5"
   },
   "engines": {
     "node": ">=22.12.0"
   }
 }
-
