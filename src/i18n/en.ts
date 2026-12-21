@@ -331,7 +331,7 @@ export const en: SiteContent = {
       },
       {
         category: 'Environment',
-        items: 'Linux (Arch, Ubuntu, Debian), Windows, macOS, JetBrains IDEs, Visual Studio, VS Code, Zed',
+        items: 'Linux (Arch, Ubuntu, Debian), Windows, macOS, JetBrains IDEs, Visual Studio, VS Code, Zed, Antigravity, OpenCode, DeepSeek Harness',
       },
     ],
   },
