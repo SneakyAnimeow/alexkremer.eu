@@ -375,8 +375,6 @@ export const en: SiteContent = {
     availability: 'Göttingen Area, Germany (CET / CEST) · EU citizen · No visa sponsorship required.',
     elsewhere: [
       { label: 'GitHub', handle: 'github.com/SneakyAnimeow', href: 'https://github.com/SneakyAnimeow' },
-      { label: 'HireMeOrganisation', handle: 'github.com/HireMeOrganisation', href: 'https://github.com/HireMeOrganisation' },
-      { label: 'HireMe project site', handle: 'hiremeorganisation.github.io', href: 'https://hiremeorganisation.github.io/' },
       { label: 'LinkedIn', handle: 'linkedin.com/in/alex-kremer-dev', href: 'https://www.linkedin.com/in/alex-kremer-dev/' },
     ],
   },

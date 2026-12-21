@@ -375,8 +375,6 @@ export const pl: SiteContent = {
     availability: 'Okolice Getyngi, Niemcy (CET / CEST) · Obywatelstwo UE · Praca w Niemczech bez pozwolenia na pracę ani sponsoringu wizowego.',
     elsewhere: [
       { label: 'GitHub', handle: 'github.com/SneakyAnimeow', href: 'https://github.com/SneakyAnimeow' },
-      { label: 'HireMeOrganisation', handle: 'github.com/HireMeOrganisation', href: 'https://github.com/HireMeOrganisation' },
-      { label: 'Strona HireMe', handle: 'hiremeorganisation.github.io', href: 'https://hiremeorganisation.github.io/' },
       { label: 'LinkedIn', handle: 'linkedin.com/in/alex-kremer-dev', href: 'https://www.linkedin.com/in/alex-kremer-dev/' },
     ],
   },
