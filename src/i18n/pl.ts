@@ -384,6 +384,6 @@ export const pl: SiteContent = {
     copyright: '© 2026 Aleksander Kremer',
     location: 'Okolice Getyngi, DE',
     updated: 'Aktualizacja: gru 2026',
-    backToTop: 'Do góry',
+    backToTop: 'Do góry ↑',
   },
 };

@@ -384,6 +384,6 @@ export const en: SiteContent = {
     copyright: '© 2026 Alex Kremer',
     location: 'Göttingen Area, DE',
     updated: 'Updated Dec 2026',
-    backToTop: 'Top',
+    backToTop: 'Top ↑',
   },
 };

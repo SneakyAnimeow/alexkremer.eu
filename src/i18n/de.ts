@@ -384,6 +384,6 @@ export const de: SiteContent = {
     copyright: '© 2026 Alex Kremer',
     location: 'Raum Göttingen, DE',
     updated: 'Stand Dez. 2026',
-    backToTop: 'Nach oben',
+    backToTop: 'Nach oben ↑',
   },
 };

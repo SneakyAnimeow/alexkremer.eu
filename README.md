@@ -10,18 +10,14 @@ over FTPS via GitHub Actions.
   and a matching `404.html` page, backed by type-checked translation modules in
   `src/i18n/`.
 - **Flagged languages:** Local SVG flags (GB, DE, PL) appear before every
-  language in the header/footer switcher, key facts, the HireMe fact grid, the
+  language in the header/footer switcher, the hero and HireMe facts, the
   spoken-language ledger, and the 404/noscript fallbacks.
-- **Iconography:** Inline SVG icons throughout — filled GitHub and LinkedIn
-  marks, mail, globe and NuGet/package icons on every outbound link, arrows for
-  external links, plus icons for sections, facts and stack categories.
 - **Localized contact addresses:** `contact@alexkremer.eu` in English and
   `kontakt@alexkremer.eu` in German and Polish.
-- **Typography & color system:** Self-hosted `IBM Plex Sans` (400, 500, 600) and
-  `IBM Plex Mono` (400, 500) subsetted to `latin` + `latin-ext` WOFF2. A warm
-  ivory canvas with soft glows, a fine editorial grid and paper grain, surface
-  cards, and light/dark themes driven solely by CSS custom properties, with a
-  single cobalt accent.
+- **Typography & color system:** Self-hosted `IBM Plex Sans` (400, 500) and
+  `IBM Plex Mono` (400, 500) subsetted to `latin` + `latin-ext` WOFF2, warm-neutral
+  light and dark themes driven solely by CSS custom properties, and a single cobalt
+  accent with a subtle blue wash and blue primary CTA.
 
 ## Local development
 
