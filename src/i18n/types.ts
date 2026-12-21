@@ -109,16 +109,13 @@ export interface SiteContent {
       repoLinks: readonly { label: string; href: string }[];
     };
     projects: readonly ProjectItem[];
-    archiveNote: string;
     archiveLinkLabel: string;
   };
   experience: {
     index: string;
     title: string;
     note: string;
-    filterAll: string;
-    filterCommercial: string;
-    filterInternships: string;
+    detailsLabel: string;
     entries: readonly ExperienceItem[];
   };
   stack: {

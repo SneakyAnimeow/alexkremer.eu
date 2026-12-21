@@ -2,12 +2,9 @@ import { icons } from './icons';
 import { SUPPORTED_LOCALES, type Locale, type SiteContent } from './i18n';
 import type { Theme } from './theme';
 
-export type ExperienceFilter = 'all' | 'commercial' | 'internship';
-
 export interface RenderState {
   content: SiteContent;
   theme: Theme;
-  experienceFilter: ExperienceFilter;
   activeTab: string;
   mobileMenuOpen: boolean;
   localTime: string;
@@ -32,21 +29,25 @@ function extLink(label: string, href: string, className = 'link'): string {
   return `<a class="${className}" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(label)}<span class="ext-arrow" aria-hidden="true">↗</span></a>`;
 }
 
-function renderLangButtons(current: Locale, variant: 'header' | 'footer'): string {
-  if (variant === 'footer') {
-    return SUPPORTED_LOCALES.map(
-      (item) => `
-        <button
-          type="button"
-          class="footer__lang-btn${item.code === current ? ' is-active' : ''}"
-          data-set-locale="${item.code}"
-          aria-pressed="${item.code === current}"
-        >${esc(item.native)}</button>
-      `,
-    ).join('<span class="lang-switch__sep" aria-hidden="true">·</span>');
-  }
+/** Splits a "a · b · c" metadata string into stacked lines; the first line is emphasized. */
+function metaLines(meta: string): string {
+  return meta
+    .split(' · ')
+    .map((part, i) => `<span class="${i === 0 ? 'ledger-row__strong' : ''}">${esc(part)}</span>`)
+    .join('');
+}
 
-  return SUPPORTED_LOCALES.map(
+/** Renders "a · b · c" as non-breaking items so wrapped lines never start with a separator. */
+function stackItems(value: string, className = 'meta-stack'): string {
+  const items = value
+    .split(' · ')
+    .map((item) => `<span class="meta-stack__item">${esc(item)}</span>`)
+    .join(' ');
+  return `<p class="${className}">${items}</p>`;
+}
+
+function renderLangButtons(current: Locale, label: string): string {
+  const buttons = SUPPORTED_LOCALES.map(
     (item) => `
       <button
         type="button"
@@ -58,20 +59,28 @@ function renderLangButtons(current: Locale, variant: 'header' | 'footer'): strin
       >${esc(item.short)}</button>
     `,
   ).join('<span class="lang-switch__sep" aria-hidden="true">/</span>');
+  return `<div class="lang-switch" role="group" aria-label="${esc(label)}">${buttons}</div>`;
+}
+
+function renderSectionRail(index: string, id: string, title: string, note: string): string {
+  return `
+    <div class="section__rail">
+      <span class="section__index">${esc(index)}</span>
+      <h2 class="section__title" id="${id}-heading">${esc(title)}</h2>
+      <p class="section__note">${esc(note)}</p>
+    </div>
+  `;
 }
 
 export function renderApp(state: RenderState): string {
-  const { content: c, theme, experienceFilter, activeTab, mobileMenuOpen, localTime } = state;
-
-  const filteredExperience = c.experience.entries.filter((entry) =>
-    experienceFilter === 'all' ? true : entry.type === experienceFilter,
-  );
+  const { content: c, theme, activeTab, mobileMenuOpen, localTime } = state;
 
   const selectedTab =
     c.work.caseStudy.tabs.find((t) => t.id === activeTab) ?? c.work.caseStudy.tabs[0];
 
   const themeToggleLabel = theme === 'dark' ? c.nav.themeToLight : c.nav.themeToDark;
   const themeIcon = theme === 'dark' ? icons.sun : icons.moon;
+  const study = c.work.caseStudy;
 
   return `
     <a class="skip-link" href="#main-content">${esc(c.nav.skipToContent)}</a>
@@ -89,20 +98,8 @@ export function renderApp(state: RenderState): string {
         </nav>
 
         <div class="header-controls">
-          <div class="lang-switch" role="group" aria-label="${esc(c.nav.languageLabel)}">
-            ${renderLangButtons(c.locale, 'header')}
-          </div>
-
-          <button
-            type="button"
-            class="icon-btn"
-            data-toggle-theme
-            aria-label="${esc(themeToggleLabel)}"
-            title="${esc(themeToggleLabel)}"
-          >
-            ${themeIcon}
-          </button>
-
+          ${renderLangButtons(c.locale, c.nav.languageLabel)}
+          <button type="button" class="icon-btn" data-toggle-theme aria-label="${esc(themeToggleLabel)}" title="${esc(themeToggleLabel)}">${themeIcon}</button>
           <button
             type="button"
             class="icon-btn mobile-menu-btn"
@@ -110,9 +107,7 @@ export function renderApp(state: RenderState): string {
             aria-expanded="${mobileMenuOpen}"
             aria-controls="mobile-drawer"
             aria-label="${esc(mobileMenuOpen ? c.nav.menuClose : c.nav.menuOpen)}"
-          >
-            ${mobileMenuOpen ? icons.close : icons.menu}
-          </button>
+          >${mobileMenuOpen ? icons.close : icons.menu}</button>
         </div>
       </div>
 
@@ -128,236 +123,191 @@ export function renderApp(state: RenderState): string {
     </header>
 
     <main id="main-content">
-      <!-- HERO -->
       <section class="hero" aria-labelledby="hero-heading">
-        <div class="container grid-12">
-          <div class="hero__main">
-            <p class="hero__kicker">${esc(c.hero.kicker)}</p>
-            <h1 class="hero__title" id="hero-heading">${esc(c.name)}</h1>
-            <p class="hero__lead">${esc(c.hero.lead)}</p>
+        <div class="container">
+          <p class="hero__kicker">${esc(c.hero.kicker)}</p>
+          <h1 class="hero__title" id="hero-heading">${esc(c.name)}</h1>
 
-            <div class="hero__actions">
-              <a class="btn-primary" href="mailto:${esc(c.email)}">${esc(c.hero.emailCta)} — ${esc(c.email)}</a>
-              <button
-                type="button"
-                class="btn-text"
-                data-copy-email="${esc(c.email)}"
-                data-label-default="${esc(c.hero.copyEmail)}"
-                data-label-copied="${esc(c.hero.copiedEmail)}"
-              >${esc(c.hero.copyEmail)}</button>
+          <div class="grid-12 hero__body">
+            <div class="hero__main">
+              <p class="hero__lead">${esc(c.hero.lead)}</p>
+              <div class="hero__actions">
+                <a class="btn-primary" href="mailto:${esc(c.email)}">${esc(c.email)}</a>
+                <button
+                  type="button"
+                  class="btn-text"
+                  data-copy-email="${esc(c.email)}"
+                  data-label-default="${esc(c.hero.copyEmail)}"
+                  data-label-copied="${esc(c.hero.copiedEmail)}"
+                >${esc(c.hero.copyEmail)}</button>
+              </div>
+              <p class="hero__links">
+                ${extLink('GitHub', LINKS.github)}
+                ${extLink('HireMeOrganisation', LINKS.hireMeOrg)}
+                ${extLink('LinkedIn', LINKS.linkedin)}
+              </p>
             </div>
 
-            <div class="hero__links">
-              ${extLink('GitHub', LINKS.github)}
-              ${extLink('HireMeOrganisation', LINKS.hireMeOrg)}
-              ${extLink('LinkedIn', LINKS.linkedin)}
-            </div>
-          </div>
-
-          <aside class="hero__meta" aria-label="${esc(c.name)}">
-            <dl class="meta-list">
+            <dl class="hero__facts">
               ${c.hero.facts
                 .map(
                   (fact) => `
-                    <div class="meta-list__row">
-                      <dt class="meta-list__term">${esc(fact.label)}</dt>
-                      <dd class="meta-list__val">${esc(fact.value)}</dd>
+                    <div class="facts__row">
+                      <dt class="facts__term">${esc(fact.label)}</dt>
+                      <dd class="facts__val">${esc(fact.value)}</dd>
                     </div>
                   `,
                 )
                 .join('')}
             </dl>
-          </aside>
+          </div>
         </div>
       </section>
 
-      <!-- 01 SELECTED WORK -->
       <section class="section" id="work" aria-labelledby="work-heading">
         <div class="container grid-12">
-          <div class="section__rail">
-            <span class="section__index">${esc(c.work.index)}</span>
-            <h2 class="section__title" id="work-heading">${esc(c.work.title)}</h2>
-            <p class="section__note">${esc(c.work.note)}</p>
-          </div>
+          ${renderSectionRail(c.work.index, 'work', c.work.title, c.work.note)}
 
           <div class="section__content">
-            <article class="case-study" id="project-hireme" aria-labelledby="hireme-heading">
-              <p class="case-study__meta">${esc(c.work.caseStudy.meta)}</p>
-              <div class="case-study__head">
-                <h3 class="case-study__title" id="hireme-heading">${esc(c.work.caseStudy.title)}</h3>
-                <div class="case-study__primary-links">
-                  ${c.work.caseStudy.primaryLinks
-                    .map((l, idx) => extLink(l.label, l.href, idx === 0 ? 'link link--accent' : 'link'))
+            <article class="ledger-row ledger-row--feature" id="project-hireme" aria-labelledby="hireme-heading">
+              <div class="ledger-row__meta">${metaLines(study.meta)}</div>
+              <div class="ledger-row__body">
+                <div class="ledger-row__head">
+                  <h3 class="ledger-row__title" id="hireme-heading">${esc(study.title)}</h3>
+                  <span class="ledger-row__links">
+                    ${study.primaryLinks.map((l) => extLink(l.label, l.href)).join('')}
+                  </span>
+                </div>
+                <p class="ledger-row__lede">${esc(study.subtitle)}</p>
+                <p class="ledger-row__text">${esc(study.summary)}</p>
+
+                <dl class="fact-grid">
+                  ${study.facts
+                    .map(
+                      (f) => `
+                        <div class="fact-grid__item">
+                          <dt class="fact-grid__value">${esc(f.value)}</dt>
+                          <dd class="fact-grid__label">${esc(f.label)}</dd>
+                        </div>
+                      `,
+                    )
+                    .join('')}
+                </dl>
+
+                <div class="tab-bar" role="tablist" aria-label="${esc(study.tabsLabel)}">
+                  ${study.tabs
+                    .map((tab) => {
+                      const isSelected = tab.id === selectedTab.id;
+                      return `
+                        <button
+                          type="button"
+                          role="tab"
+                          id="tab-${esc(tab.id)}"
+                          class="tab-bar__btn${isSelected ? ' is-active' : ''}"
+                          aria-selected="${isSelected}"
+                          aria-controls="panel-${esc(tab.id)}"
+                          tabindex="${isSelected ? '0' : '-1'}"
+                          data-case-tab="${esc(tab.id)}"
+                        >${esc(tab.label)}</button>
+                      `;
+                    })
                     .join('')}
                 </div>
-              </div>
-              <p class="case-study__subtitle">${esc(c.work.caseStudy.subtitle)}</p>
-              <p class="case-study__summary">${esc(c.work.caseStudy.summary)}</p>
 
-              <dl class="fact-strip">
-                ${c.work.caseStudy.facts
-                  .map(
-                    (f) => `
-                      <div class="fact-strip__item">
-                        <dt class="fact-strip__value">${esc(f.value)}</dt>
-                        <dd class="fact-strip__label">${esc(f.label)}</dd>
-                      </div>
-                    `,
-                  )
-                  .join('')}
-              </dl>
+                <div class="tab-panel" role="tabpanel" id="panel-${esc(selectedTab.id)}" aria-labelledby="tab-${esc(selectedTab.id)}">
+                  <h4 class="tab-panel__headline">${esc(selectedTab.headline)}</h4>
+                  <ul class="detail-list">
+                    ${selectedTab.points.map((pt) => `<li class="detail-list__item">${esc(pt)}</li>`).join('')}
+                  </ul>
+                  ${stackItems(selectedTab.stack)}
+                </div>
 
-              <div class="tab-bar" role="tablist" aria-label="${esc(c.work.caseStudy.tabsLabel)}">
-                ${c.work.caseStudy.tabs
-                  .map((tab) => {
-                    const isSelected = tab.id === selectedTab.id;
-                    return `
-                      <button
-                        type="button"
-                        role="tab"
-                        id="tab-${esc(tab.id)}"
-                        class="tab-bar__btn${isSelected ? ' is-active' : ''}"
-                        aria-selected="${isSelected}"
-                        aria-controls="panel-${esc(tab.id)}"
-                        tabindex="${isSelected ? '0' : '-1'}"
-                        data-case-tab="${esc(tab.id)}"
-                      >${esc(tab.label)}</button>
-                    `;
-                  })
-                  .join('')}
-              </div>
-
-              <div
-                class="tab-panel"
-                role="tabpanel"
-                id="panel-${esc(selectedTab.id)}"
-                aria-labelledby="tab-${esc(selectedTab.id)}"
-              >
-                <h4 class="tab-panel__headline">${esc(selectedTab.headline)}</h4>
-                <ul class="detail-list">
-                  ${selectedTab.points.map((pt) => `<li class="detail-list__item">${esc(pt)}</li>`).join('')}
-                </ul>
-                <p class="meta-stack">${esc(selectedTab.stack)}</p>
-              </div>
-
-              <div class="repo-links">
-                <span class="repo-links__label">${esc(c.work.caseStudy.reposLabel)}</span>
-                ${c.work.caseStudy.repoLinks.map((r) => extLink(r.label, r.href, 'link link--mono')).join('')}
+                <p class="repo-links">
+                  ${study.repoLinks.map((r) => extLink(r.label, r.href, 'link link--mono')).join('')}
+                </p>
               </div>
             </article>
 
-            <ol class="project-list">
-              ${c.work.projects
-                .map(
-                  (project) => `
-                    <li class="project-row" id="project-${esc(project.id)}">
-                      <p class="project-row__meta">${esc(project.meta)}</p>
-                      <div class="project-row__head">
-                        <h3 class="project-row__title">${esc(project.title)}</h3>
-                        <div class="project-row__links">
+            ${c.work.projects
+              .map(
+                (project) => `
+                  <article class="ledger-row" id="project-${esc(project.id)}">
+                    <div class="ledger-row__meta">${metaLines(project.meta.split(' · ').slice(0, 2).join(' · '))}</div>
+                    <div class="ledger-row__body">
+                      <div class="ledger-row__head">
+                        <h3 class="ledger-row__title">${esc(project.title)}</h3>
+                        <span class="ledger-row__links">
                           ${project.links.map((l) => extLink(l.label, l.href)).join('')}
-                        </div>
+                        </span>
                       </div>
-                      <p class="project-row__summary">${esc(project.summary)}</p>
-                      <p class="project-row__outcome">${esc(project.outcome)}</p>
-                    </li>
-                  `,
-                )
-                .join('')}
-            </ol>
+                      <p class="ledger-row__text">${esc(project.summary)}</p>
+                      <p class="ledger-row__text ledger-row__text--muted">${esc(project.outcome)}</p>
+                      ${stackItems(project.meta.split(' · ').slice(2).join(' · ').replaceAll(', ', ' · '))}
+                    </div>
+                  </article>
+                `,
+              )
+              .join('')}
 
-            <div class="archive-foot">
-              <p>${esc(c.work.archiveNote)}</p>
-              <p>${extLink(c.work.archiveLinkLabel, `${LINKS.github}?tab=repositories`, 'link link--accent')}</p>
-            </div>
+            <p class="ledger-foot">${extLink(c.work.archiveLinkLabel, `${LINKS.github}?tab=repositories`)}</p>
           </div>
         </div>
       </section>
 
-      <!-- 02 EXPERIENCE -->
       <section class="section" id="experience" aria-labelledby="experience-heading">
         <div class="container grid-12">
-          <div class="section__rail">
-            <span class="section__index">${esc(c.experience.index)}</span>
-            <h2 class="section__title" id="experience-heading">${esc(c.experience.title)}</h2>
-            <p class="section__note">${esc(c.experience.note)}</p>
-
-            <div class="filter-bar" role="group" aria-label="${esc(c.experience.title)}">
-              <button
-                type="button"
-                class="filter-bar__btn${experienceFilter === 'all' ? ' is-active' : ''}"
-                data-exp-filter="all"
-                aria-pressed="${experienceFilter === 'all'}"
-              >${esc(c.experience.filterAll)}</button>
-              <button
-                type="button"
-                class="filter-bar__btn${experienceFilter === 'commercial' ? ' is-active' : ''}"
-                data-exp-filter="commercial"
-                aria-pressed="${experienceFilter === 'commercial'}"
-              >${esc(c.experience.filterCommercial)}</button>
-              <button
-                type="button"
-                class="filter-bar__btn${experienceFilter === 'internship' ? ' is-active' : ''}"
-                data-exp-filter="internship"
-                aria-pressed="${experienceFilter === 'internship'}"
-              >${esc(c.experience.filterInternships)}</button>
-            </div>
-          </div>
+          ${renderSectionRail(c.experience.index, 'experience', c.experience.title, c.experience.note)}
 
           <div class="section__content">
-            <div class="exp-list">
-              ${filteredExperience
-                .map(
-                  (entry) => `
-                    <article class="exp-entry" data-exp-type="${entry.type}">
-                      <div class="exp-entry__meta">
-                        <span class="exp-entry__period">${esc(entry.period)}</span>
-                        <span aria-hidden="true">·</span>
-                        <span>${esc(entry.duration)}</span>
-                        <span aria-hidden="true">·</span>
-                        <span>${esc(entry.location)}</span>
-                      </div>
-                      <header class="exp-entry__head">
-                        <h3 class="exp-entry__role">
-                          ${esc(entry.role)} <span class="exp-entry__company">— ${esc(entry.company)}</span>
-                        </h3>
-                      </header>
-                      <p class="exp-entry__summary">${esc(entry.summary)}</p>
+            ${c.experience.entries
+              .map((entry, idx) => {
+                const hasDetails = entry.highlights.length > 0;
+                const stackLine = stackItems(entry.stack);
+                return `
+                  <article class="ledger-row">
+                    <div class="ledger-row__meta">
+                      <span class="ledger-row__strong">${esc(entry.period)}</span>
+                      <span>${esc(entry.duration)}</span>
+                      <span>${esc(entry.location)}</span>
+                    </div>
+                    <div class="ledger-row__body">
+                      <h3 class="ledger-row__title">${esc(entry.company)}</h3>
+                      <p class="ledger-row__role">${esc(entry.role)}</p>
+                      <p class="ledger-row__text">${esc(entry.summary)}</p>
                       ${
-                        entry.highlights.length > 0
+                        hasDetails
                           ? `
-                            <ul class="detail-list">
-                              ${entry.highlights
-                                .map(
-                                  (h) => `
-                                    <li class="detail-list__item">
-                                      ${h.label ? `<span class="detail-list__label">${esc(h.label)}:</span> ` : ''}${esc(h.text)}
-                                    </li>
-                                  `,
-                                )
-                                .join('')}
-                            </ul>
+                            <details class="disclosure"${idx === 0 ? ' open' : ''}>
+                              <summary class="disclosure__summary">${esc(c.experience.detailsLabel)}</summary>
+                              <ul class="detail-list detail-list--blocks">
+                                ${entry.highlights
+                                  .map(
+                                    (h) => `
+                                      <li class="detail-list__item">
+                                        ${h.label ? `<span class="detail-list__label">${esc(h.label)}</span>` : ''}
+                                        <span>${esc(h.text)}</span>
+                                      </li>
+                                    `,
+                                  )
+                                  .join('')}
+                              </ul>
+                              ${stackLine}
+                            </details>
                           `
-                          : ''
+                          : stackLine
                       }
-                      <p class="meta-stack">${esc(entry.stack)}</p>
-                    </article>
-                  `,
-                )
-                .join('')}
-            </div>
+                    </div>
+                  </article>
+                `;
+              })
+              .join('')}
           </div>
         </div>
       </section>
 
-      <!-- 03 TECHNICAL STACK -->
       <section class="section" id="stack" aria-labelledby="stack-heading">
         <div class="container grid-12">
-          <div class="section__rail">
-            <span class="section__index">${esc(c.stack.index)}</span>
-            <h2 class="section__title" id="stack-heading">${esc(c.stack.title)}</h2>
-            <p class="section__note">${esc(c.stack.note)}</p>
-          </div>
+          ${renderSectionRail(c.stack.index, 'stack', c.stack.title, c.stack.note)}
 
           <div class="section__content">
             <dl class="spec-table">
@@ -376,47 +326,36 @@ export function renderApp(state: RenderState): string {
         </div>
       </section>
 
-      <!-- 04 EDUCATION & LANGUAGES -->
       <section class="section" id="education" aria-labelledby="education-heading">
         <div class="container grid-12">
-          <div class="section__rail">
-            <span class="section__index">${esc(c.education.index)}</span>
-            <h2 class="section__title" id="education-heading">${esc(c.education.title)}</h2>
-            <p class="section__note">${esc(c.education.note)}</p>
-          </div>
+          ${renderSectionRail(c.education.index, 'education', c.education.title, c.education.note)}
 
           <div class="section__content">
-            <div class="edu-stack">
-              <article class="edu-block">
-                <p class="edu-block__meta">${esc(c.education.vocational.meta)}</p>
-                <h3 class="edu-block__title">${esc(c.education.vocational.title)}</h3>
-                <p class="edu-block__school">${esc(c.education.vocational.school)}</p>
-                <p class="edu-block__text">${esc(c.education.vocational.summary)}</p>
-              </article>
+            <article class="ledger-row">
+              <div class="ledger-row__meta">${metaLines(c.education.vocational.meta)}</div>
+              <div class="ledger-row__body">
+                <h3 class="ledger-row__title">${esc(c.education.vocational.title)}</h3>
+                <p class="ledger-row__role">${esc(c.education.vocational.school)}</p>
+                <p class="ledger-row__text">${esc(c.education.vocational.summary)}</p>
+              </div>
+            </article>
 
-              <article class="edu-block">
-                <p class="edu-block__meta">${esc(c.education.matura.meta)}</p>
-                <h3 class="edu-block__title">${esc(c.education.matura.title)}</h3>
-                <p class="edu-block__school">${esc(c.education.matura.school)}</p>
-                <p class="edu-block__text">${esc(c.education.matura.note)}</p>
-                <dl class="score-table">
-                  ${c.education.matura.results
-                    .map(
-                      (r) => `
-                        <div class="score-table__row">
-                          <dt class="score-table__name">
-                            ${esc(r.subject)} <span class="score-table__part">— ${esc(r.part)}</span>
-                          </dt>
-                          <dd class="score-table__val">${esc(r.score)}</dd>
-                        </div>
-                      `,
-                    )
-                    .join('')}
-                </dl>
-              </article>
+            <article class="ledger-row">
+              <div class="ledger-row__meta">${metaLines(c.education.matura.meta)}</div>
+              <div class="ledger-row__body">
+                <h3 class="ledger-row__title">${esc(c.education.matura.title)}</h3>
+                <p class="ledger-row__role">${esc(c.education.matura.school)}</p>
+                ${stackItems(
+                  c.education.matura.results
+                    .map((r) => `${r.subject} ${r.part.toLowerCase()} ${r.score}`)
+                    .join(' · '),
+                )}
+              </div>
+            </article>
 
-              <article class="edu-block">
-                <h3 class="edu-block__title">${esc(c.education.languagesTitle)}</h3>
+            <article class="ledger-row">
+              <div class="ledger-row__meta"><span class="ledger-row__strong">${esc(c.education.languagesTitle)}</span></div>
+              <div class="ledger-row__body">
                 <dl class="lang-ledger">
                   ${c.education.languages
                     .map(
@@ -430,25 +369,20 @@ export function renderApp(state: RenderState): string {
                     )
                     .join('')}
                 </dl>
-              </article>
-            </div>
+              </div>
+            </article>
           </div>
         </div>
       </section>
 
-      <!-- 05 CONTACT -->
-      <section class="section" id="contact" aria-labelledby="contact-heading">
+      <section class="section section--last" id="contact" aria-labelledby="contact-heading">
         <div class="container grid-12">
-          <div class="section__rail">
-            <span class="section__index">${esc(c.contact.index)}</span>
-            <h2 class="section__title" id="contact-heading">${esc(c.contact.title)}</h2>
-            <p class="section__note">${esc(c.contact.note)}</p>
-          </div>
+          ${renderSectionRail(c.contact.index, 'contact', c.contact.title, c.contact.note)}
 
           <div class="section__content">
             <p class="contact-body">${esc(c.contact.body)}</p>
 
-            <div class="contact-email-row">
+            <p class="contact-email-row">
               <a class="contact-email" href="mailto:${esc(c.email)}">${esc(c.email)}</a>
               <button
                 type="button"
@@ -457,22 +391,22 @@ export function renderApp(state: RenderState): string {
                 data-label-default="${esc(c.contact.copyEmail)}"
                 data-label-copied="${esc(c.contact.copiedEmail)}"
               >${esc(c.contact.copyEmail)}</button>
-            </div>
+            </p>
 
             <p class="contact-note">${esc(c.contact.availability)}</p>
 
-            <div class="elsewhere-table">
+            <ul class="elsewhere">
               ${c.contact.elsewhere
                 .map(
                   (item) => `
-                    <a class="elsewhere-row" href="${esc(item.href)}" target="_blank" rel="noopener noreferrer">
-                      <span class="elsewhere-row__label">${esc(item.label)}</span>
-                      <span class="elsewhere-row__handle">${esc(item.handle)} <span aria-hidden="true">↗</span></span>
-                    </a>
+                    <li class="elsewhere__row">
+                      <span class="elsewhere__label">${esc(item.label)}</span>
+                      ${extLink(item.handle, item.href, 'link link--mono')}
+                    </li>
                   `,
                 )
                 .join('')}
-            </div>
+            </ul>
           </div>
         </div>
       </section>
@@ -482,21 +416,13 @@ export function renderApp(state: RenderState): string {
       <div class="container footer__grid">
         <div class="footer__left">
           <p class="footer__meta">
-            <span class="footer__copy">${esc(c.footer.copyright)}</span>
-            <span aria-hidden="true"> · </span>
-            <span>${esc(c.footer.location)}</span>
-            <span aria-hidden="true"> · </span>
-            <span data-local-time>${esc(localTime)}</span>
-            <span aria-hidden="true"> · </span>
-            <span>${esc(c.footer.updated)}</span>
+            <span class="footer__copy">${esc(c.footer.copyright)}</span> · ${esc(c.footer.location)} ·
+            <span data-local-time>${esc(localTime)}</span> · ${esc(c.footer.updated)}
           </p>
           <p class="footer__meta">${esc(c.footer.colophon)}</p>
         </div>
-
         <div class="footer__right">
-          <div class="footer__langs" role="group" aria-label="${esc(c.nav.languageLabel)}">
-            ${renderLangButtons(c.locale, 'footer')}
-          </div>
+          ${renderLangButtons(c.locale, c.nav.languageLabel)}
           <a class="link link--mono" href="#top">${esc(c.footer.backToTop)}</a>
         </div>
       </div>

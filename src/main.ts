@@ -9,7 +9,7 @@ import {
   syncUrlForLocale,
   type Locale,
 } from './i18n';
-import { renderApp, type ExperienceFilter } from './render';
+import { renderApp } from './render';
 import { applyTheme, getInitialTheme, watchSystemTheme, type Theme } from './theme';
 
 const root = document.getElementById('app');
@@ -22,7 +22,6 @@ const appRoot: HTMLElement = root;
 
 let currentLocale: Locale = detectInitialLocale();
 let currentTheme: Theme = getInitialTheme();
-let experienceFilter: ExperienceFilter = 'all';
 let activeTab = 'ai-pipeline';
 let mobileMenuOpen = false;
 let scrollSpyCleanup: (() => void) | null = null;
@@ -77,8 +76,8 @@ function setupScrollSpy(): void {
 
   const updateActiveNav = (): void => {
     const scrollY = window.scrollY;
-    const threshold = 136;
-    const atBottom = window.innerHeight + scrollY >= document.documentElement.scrollHeight - 24;
+    const threshold = Math.max(136, window.innerHeight * 0.4);
+    const atBottom = window.innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
 
     let activeId: string | null = null;
 
@@ -111,7 +110,6 @@ function render(): void {
   appRoot.innerHTML = renderApp({
     content: CONTENT_BY_LOCALE[currentLocale],
     theme: currentTheme,
-    experienceFilter,
     activeTab,
     mobileMenuOpen,
     localTime: formatPolandTime(),
@@ -193,16 +191,6 @@ appRoot.addEventListener('click', (event) => {
   if (closeMenuLink && mobileMenuOpen) {
     mobileMenuOpen = false;
     render();
-    return;
-  }
-
-  const expBtn = target.closest<HTMLButtonElement>('[data-exp-filter]');
-  if (expBtn) {
-    const nextFilter = expBtn.dataset.expFilter as ExperienceFilter | undefined;
-    if (nextFilter && nextFilter !== experienceFilter) {
-      experienceFilter = nextFilter;
-      render();
-    }
     return;
   }
 

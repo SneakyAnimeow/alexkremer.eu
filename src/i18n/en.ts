@@ -29,7 +29,7 @@ export const en: SiteContent = {
   },
   hero: {
     kicker: 'Full-stack software developer · .NET, Java & AI',
-    lead: 'I build and modernize .NET and Java backends, TypeScript web apps, and practical AI tooling. Over the past five years I have upgraded legacy enterprise platforms, deployed MCP and LLM workflows, and maintained open-source libraries. Based in Bielsko-Biała, Poland — available for remote and on-site roles in Germany.',
+    lead: 'I build and modernize .NET and Java backends, TypeScript web apps, and practical AI tooling. Five years of commercial work, based in Bielsko-Biała, Poland, and available for remote and on-site roles in Germany.',
     emailCta: 'Email me',
     copyEmail: 'Copy address',
     copiedEmail: 'Copied',
@@ -172,17 +172,13 @@ export const en: SiteContent = {
         ],
       },
     ],
-    archiveNote:
-      'Additional public repos include OverwatchPiano (React + .NET Core MIDI converter) and Airedale (ASP.NET Core + HotChocolate GraphQL CMS).',
     archiveLinkLabel: 'View all 31 repositories on GitHub',
   },
   experience: {
     index: '02',
     title: 'Experience',
     note: 'Five years of commercial software engineering plus two software-house internships.',
-    filterAll: 'All (6)',
-    filterCommercial: 'Commercial (4)',
-    filterInternships: 'Internships (2)',
+    detailsLabel: 'Details',
     entries: [
       {
         id: 'centrum-inzynieryjne',
@@ -299,23 +295,35 @@ export const en: SiteContent = {
     rows: [
       {
         category: 'Languages',
-        items: 'C#, Java (8–21), TypeScript, JavaScript, SQL, Python, Lua, HTML5, CSS3',
+        items: 'C#, Java (8–21), TypeScript, JavaScript, SQL, Python, Lua',
       },
       {
-        category: 'Frameworks',
-        items: '.NET (5–10), ASP.NET Core, Entity Framework Core, Spring Boot, React 19, Angular, Material UI, Vite, PWA, SSR, Bootstrap, GraphQL (HotChocolate)',
+        category: 'Backend',
+        items: '.NET (5–10), ASP.NET Core, Entity Framework Core, Spring Boot, Hangfire, GraphQL (HotChocolate)',
       },
       {
-        category: 'Data & AI',
-        items: 'PostgreSQL, Microsoft SQL Server, MySQL, SQLite, Redis, Model Context Protocol (MCP), Gemini / OpenAI / Anthropic APIs, Playwright, Hangfire, OpenAPI-TS',
+        category: 'Frontend',
+        items: 'React 19, Angular, Material UI, Vite, PWA, SSR, HTML5, CSS3',
       },
       {
-        category: 'Tooling & security',
-        items: 'Roslyn Source Generators, ANTLR4, IKVM, Burp Suite, Argon2, RSA JWT, DevSecOps, Docker (multi-arch), Git, GitHub Actions, Bitbucket, Maven, Gradle',
+        category: 'Data',
+        items: 'PostgreSQL, SQL Server, MySQL, SQLite, Redis',
+      },
+      {
+        category: 'AI',
+        items: 'Model Context Protocol (MCP), Gemini, OpenAI and Anthropic APIs, Playwright, OpenAPI-TS',
+      },
+      {
+        category: 'Compilers',
+        items: 'Roslyn source generators, ANTLR4, IKVM, Maven, Gradle',
+      },
+      {
+        category: 'Security & delivery',
+        items: 'Burp Suite, Argon2, RSA JWT, DevSecOps, Docker multi-arch, GitHub Actions, Bitbucket',
       },
       {
         category: 'Environment',
-        items: 'Linux (Arch, Ubuntu, Debian), Windows, macOS, JetBrains Rider, IntelliJ IDEA, WebStorm, Visual Studio, VS Code, Zed',
+        items: 'Linux (Arch, Ubuntu, Debian), Windows, macOS, JetBrains IDEs, Visual Studio, VS Code, Zed',
       },
     ],
   },

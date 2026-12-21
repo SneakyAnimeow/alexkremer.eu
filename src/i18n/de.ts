@@ -29,7 +29,7 @@ export const de: SiteContent = {
   },
   hero: {
     kicker: 'Full-Stack-Softwareentwickler · .NET, Java & KI',
-    lead: 'Ich entwickle und modernisiere .NET- und Java-Backends, TypeScript-Webanwendungen und praxisnahe KI-Werkzeuge. In den letzten fünf Jahren habe ich gewachsene Enterprise-Systeme aktualisiert, MCP- und LLM-Workflows produktiv eingesetzt und Open-Source-Bibliotheken gepflegt. Wohnhaft in Bielsko-Biała, Polen — verfügbar für Remote- und Vor-Ort-Rollen in Deutschland.',
+    lead: 'Ich entwickle und modernisiere .NET- und Java-Backends, TypeScript-Webanwendungen und praxisnahe KI-Werkzeuge. Fünf Jahre Berufserfahrung, wohnhaft in Bielsko-Biała, Polen, verfügbar für Remote- und Vor-Ort-Rollen in Deutschland.',
     emailCta: 'E-Mail schreiben',
     copyEmail: 'Adresse kopieren',
     copiedEmail: 'Kopiert',
@@ -172,17 +172,13 @@ export const de: SiteContent = {
         ],
       },
     ],
-    archiveNote:
-      'Weitere öffentliche Repositories umfassen OverwatchPiano (React + .NET Core MIDI-Konverter) und Airedale (ASP.NET Core + HotChocolate GraphQL CMS).',
     archiveLinkLabel: 'Alle 31 Repositories auf GitHub ansehen',
   },
   experience: {
     index: '02',
     title: 'Berufserfahrung',
     note: 'Fünf Jahre kommerzielle Softwareentwicklung sowie zwei Software-House-Praktika.',
-    filterAll: 'Alle (6)',
-    filterCommercial: 'Berufserfahrung (4)',
-    filterInternships: 'Praktika (2)',
+    detailsLabel: 'Details',
     entries: [
       {
         id: 'centrum-inzynieryjne',
@@ -299,23 +295,35 @@ export const de: SiteContent = {
     rows: [
       {
         category: 'Sprachen',
-        items: 'C#, Java (8–21), TypeScript, JavaScript, SQL, Python, Lua, HTML5, CSS3',
+        items: 'C#, Java (8–21), TypeScript, JavaScript, SQL, Python, Lua',
       },
       {
-        category: 'Frameworks',
-        items: '.NET (5–10), ASP.NET Core, Entity Framework Core, Spring Boot, React 19, Angular, Material UI, Vite, PWA, SSR, Bootstrap, GraphQL (HotChocolate)',
+        category: 'Backend',
+        items: '.NET (5–10), ASP.NET Core, Entity Framework Core, Spring Boot, Hangfire, GraphQL (HotChocolate)',
       },
       {
-        category: 'Daten & KI',
-        items: 'PostgreSQL, Microsoft SQL Server, MySQL, SQLite, Redis, Model Context Protocol (MCP), Gemini / OpenAI / Anthropic APIs, Playwright, Hangfire, OpenAPI-TS',
+        category: 'Frontend',
+        items: 'React 19, Angular, Material UI, Vite, PWA, SSR, HTML5, CSS3',
       },
       {
-        category: 'Tooling & Security',
-        items: 'Roslyn Source Generators, ANTLR4, IKVM, Burp Suite, Argon2, RSA JWT, DevSecOps, Docker (Multi-Arch), Git, GitHub Actions, Bitbucket, Maven, Gradle',
+        category: 'Daten',
+        items: 'PostgreSQL, SQL Server, MySQL, SQLite, Redis',
+      },
+      {
+        category: 'KI',
+        items: 'Model Context Protocol (MCP), Gemini, OpenAI- und Anthropic-APIs, Playwright, OpenAPI-TS',
+      },
+      {
+        category: 'Compiler',
+        items: 'Roslyn Source Generators, ANTLR4, IKVM, Maven, Gradle',
+      },
+      {
+        category: 'Security & Delivery',
+        items: 'Burp Suite, Argon2, RSA JWT, DevSecOps, Docker Multi-Arch, GitHub Actions, Bitbucket',
       },
       {
         category: 'Umgebung',
-        items: 'Linux (Arch, Ubuntu, Debian), Windows, macOS, JetBrains Rider, IntelliJ IDEA, WebStorm, Visual Studio, VS Code, Zed',
+        items: 'Linux (Arch, Ubuntu, Debian), Windows, macOS, JetBrains IDEs, Visual Studio, VS Code, Zed',
       },
     ],
   },
