@@ -9,7 +9,7 @@ export const de: SiteContent = {
   meta: {
     title: 'Alex Kremer — Full-Stack-Softwareentwickler (.NET, Java & KI)',
     description:
-      'Alex Kremer — Full-Stack-Softwareentwickler mit Fokus auf .NET, Java, TypeScript, Systemmodernisierung und praxisnahe KI-Werkzeuge. Verfügbar für Remote- und Vor-Ort-Rollen in Deutschland.',
+      'Alex Kremer — Full-Stack-Softwareentwickler mit Fokus auf .NET, Java, TypeScript, Systemmodernisierung und praxisnahe KI-Werkzeuge. Verfügbar vor Ort in Deutschland und Polen oder remote in Europa.',
     ogTitle: 'Alex Kremer — Full-Stack-Softwareentwickler',
     ogDescription:
       'Fünf Jahre Erfahrung in der Modernisierung von .NET- und Java-Backends, KI-Pipelines und Open-Source-Entwicklerwerkzeugen.',
@@ -29,14 +29,14 @@ export const de: SiteContent = {
   },
   hero: {
     kicker: 'Full-Stack-Softwareentwickler · .NET, Java & KI',
-    lead: 'Ich entwickle und modernisiere .NET- und Java-Backends, TypeScript-Webanwendungen und praxisnahe KI-Werkzeuge. Fünf Jahre Berufserfahrung, wohnhaft im Raum Göttingen, Deutschland, verfügbar für Remote- und Vor-Ort-Rollen.',
+    lead: 'Ich entwickle und modernisiere .NET- und Java-Backends, TypeScript-Webanwendungen und praxisnahe KI-Werkzeuge. Fünf Jahre Berufserfahrung, Standort Polen & Deutschland, verfügbar vor Ort in Deutschland und Polen oder remote in Europa.',
     emailCta: 'E-Mail schreiben',
     copyEmail: 'Adresse kopieren',
     copiedEmail: 'Kopiert',
     facts: [
       { label: 'Kern-Stack', value: 'C# / .NET 10, Java 21, TypeScript, React, Angular' },
-      { label: 'Standort', value: 'Raum Göttingen, Deutschland (MEZ / MESZ)' },
-      { label: 'Verfügbarkeit', value: 'Remote in Europa oder vor Ort in Deutschland' },
+      { label: 'Standort', value: 'Polen & Deutschland (MEZ / MESZ)' },
+      { label: 'Verfügbarkeit', value: 'Vor Ort in Deutschland und Polen oder remote in Europa' },
       {
         label: 'Sprachen',
         value: 'Polnisch (Muttersprache), Englisch (C1), Deutsch (A1)',
@@ -369,10 +369,10 @@ export const de: SiteContent = {
     index: '05',
     title: 'Kontakt',
     note: 'Am schnellsten erreichst du mich direkt per E-Mail.',
-    body: 'Ich bin verfügbar für Positionen in Full-Stack-, Backend- (.NET / Java) oder AI-Engineering — remote in Europa sowie vor Ort oder hybrid in Deutschland. Bei Interesse an einer Zusammenarbeit schreibe mir gerne direkt.',
+    body: 'Ich bin verfügbar für Positionen in Full-Stack-, Backend- (.NET / Java) oder AI-Engineering — vor Ort oder hybrid in Deutschland und Polen sowie remote in Europa. Bei Interesse an einer Zusammenarbeit schreibe mir gerne direkt.',
     copyEmail: 'Adresse kopieren',
     copiedEmail: 'Kopiert',
-    availability: 'Raum Göttingen, Deutschland (MEZ / MESZ) · EU-Bürger · Keine Arbeitserlaubnis oder Visumssponsoring erforderlich.',
+    availability: 'Polen & Deutschland (MEZ / MESZ) · EU-Bürger · Keine Arbeitserlaubnis oder Visumssponsoring erforderlich.',
     elsewhere: [
       { label: 'GitHub', handle: 'github.com/SneakyAnimeow', href: 'https://github.com/SneakyAnimeow' },
       { label: 'LinkedIn', handle: 'linkedin.com/in/alex-kremer-dev', href: 'https://www.linkedin.com/in/alex-kremer-dev/' },
@@ -380,7 +380,7 @@ export const de: SiteContent = {
   },
   footer: {
     copyright: '© 2026 Alex Kremer',
-    location: 'Raum Göttingen, DE',
+    location: 'Polen & Deutschland',
     updated: 'Stand Dez. 2026',
     backToTop: 'Nach oben ↑',
   },

@@ -9,7 +9,7 @@ export const en: SiteContent = {
   meta: {
     title: 'Alex Kremer — Full-stack software developer (.NET, Java & AI)',
     description:
-      'Alex Kremer — full-stack software developer specializing in .NET, Java, TypeScript, legacy system modernization, and applied AI tooling. Available for remote and on-site roles in Germany.',
+      'Alex Kremer — full-stack software developer specializing in .NET, Java, TypeScript, legacy system modernization, and applied AI tooling. Available on-site in Germany and Poland or remote across Europe.',
     ogTitle: 'Alex Kremer — Full-stack software developer',
     ogDescription:
       'Five years modernizing .NET and Java backends, building applied AI pipelines, and shipping open-source developer tools.',
@@ -29,14 +29,14 @@ export const en: SiteContent = {
   },
   hero: {
     kicker: 'Full-stack software developer · .NET, Java & AI',
-    lead: 'I build and modernize .NET and Java backends, TypeScript web apps, and practical AI tooling. Five years of commercial work, based in the Göttingen Area, Germany, and available for remote and on-site roles.',
+    lead: 'I build and modernize .NET and Java backends, TypeScript web apps, and practical AI tooling. Five years of commercial work, based in Poland & Germany, and available on-site in Germany and Poland or remote across Europe.',
     emailCta: 'Email me',
     copyEmail: 'Copy address',
     copiedEmail: 'Copied',
     facts: [
       { label: 'Core stack', value: 'C# / .NET 10, Java 21, TypeScript, React, Angular' },
-      { label: 'Location', value: 'Göttingen Area, Germany (CET / CEST)' },
-      { label: 'Availability', value: 'Remote across Europe or on-site in Germany' },
+      { label: 'Location', value: 'Poland & Germany (CET / CEST)' },
+      { label: 'Availability', value: 'On-site in Germany and Poland or remote across Europe' },
       {
         label: 'Languages',
         value: 'Polish (native), English (C1), German (A1)',
@@ -369,10 +369,10 @@ export const en: SiteContent = {
     index: '05',
     title: 'Contact',
     note: 'Direct email is the fastest way to reach me.',
-    body: 'I am available for full-stack, backend (.NET / Java), and AI engineering roles — remote across Europe or on-site and hybrid in Germany. If you are hiring or want to discuss a project, write directly.',
+    body: 'I am available for full-stack, backend (.NET / Java), and AI engineering roles — on-site or hybrid in Germany and Poland, or remote across Europe. If you are hiring or want to discuss a project, write directly.',
     copyEmail: 'Copy address',
     copiedEmail: 'Copied',
-    availability: 'Göttingen Area, Germany (CET / CEST) · EU citizen · No visa sponsorship required.',
+    availability: 'Poland & Germany (CET / CEST) · EU citizen · No visa sponsorship required.',
     elsewhere: [
       { label: 'GitHub', handle: 'github.com/SneakyAnimeow', href: 'https://github.com/SneakyAnimeow' },
       { label: 'LinkedIn', handle: 'linkedin.com/in/alex-kremer-dev', href: 'https://www.linkedin.com/in/alex-kremer-dev/' },
@@ -380,7 +380,7 @@ export const en: SiteContent = {
   },
   footer: {
     copyright: '© 2026 Alex Kremer',
-    location: 'Göttingen Area, DE',
+    location: 'Poland & Germany',
     updated: 'Updated Dec 2026',
     backToTop: 'Top ↑',
   },

@@ -9,7 +9,7 @@ export const pl: SiteContent = {
   meta: {
     title: 'Aleksander Kremer — Full-stack software developer (.NET, Java i AI)',
     description:
-      'Aleksander Kremer — programista full-stack specjalizujący się w .NET, Javie, TypeScript, modernizacji systemów enterprise i praktycznych narzędziach AI. Dostępny zdalnie i stacjonarnie w Niemczech.',
+      'Aleksander Kremer — programista full-stack specjalizujący się w .NET, Javie, TypeScript, modernizacji systemów enterprise i praktycznych narzędziach AI. Dostępny stacjonarnie w Niemczech i Polsce lub zdalnie w Europie.',
     ogTitle: 'Aleksander Kremer — Full-stack software developer',
     ogDescription:
       'Pięć lat modernizacji backendów .NET i Java, produkcyjnych pipeline’ów AI oraz otwartych narzędzi deweloperskich.',
@@ -29,14 +29,14 @@ export const pl: SiteContent = {
   },
   hero: {
     kicker: 'Full-stack software developer · .NET, Java i AI',
-    lead: 'Buduję i modernizuję backendy w .NET i Javie, aplikacje webowe w TypeScript oraz praktyczne narzędzia AI. Pięć lat komercyjnej praktyki, okolice Getyngi (Niemcy), dostępny do pracy zdalnej i stacjonarnej.',
+    lead: 'Buduję i modernizuję backendy w .NET i Javie, aplikacje webowe w TypeScript oraz praktyczne narzędzia AI. Pięć lat komercyjnej praktyki, Polska i Niemcy — dostępny stacjonarnie w Niemczech i Polsce lub zdalnie w Europie.',
     emailCta: 'Napisz e-mail',
     copyEmail: 'Kopiuj adres',
     copiedEmail: 'Skopiowano',
     facts: [
       { label: 'Główny stack', value: 'C# / .NET 10, Java 21, TypeScript, React, Angular' },
-      { label: 'Lokalizacja', value: 'Okolice Getyngi, Niemcy (CET / CEST)' },
-      { label: 'Dostępność', value: 'Zdalnie w Europie lub na miejscu w Niemczech' },
+      { label: 'Lokalizacja', value: 'Polska i Niemcy (CET / CEST)' },
+      { label: 'Dostępność', value: 'Stacjonarnie w Niemczech i Polsce lub zdalnie w Europie' },
       {
         label: 'Języki',
         value: 'Polski (ojczysty), Angielski (C1), Niemiecki (A1)',
@@ -369,10 +369,10 @@ export const pl: SiteContent = {
     index: '05',
     title: 'Kontakt',
     note: 'Bezpośredni e-mail to najszybszy sposób kontaktu.',
-    body: 'Jestem dostępny do ról Full-Stack, Backend (.NET / Java) oraz AI Engineer — zdalnie w Europie albo stacjonarnie i hybrydowo w Niemczech. Jeśli rekrutujesz lub chcesz porozmawiać o projekcie, napisz bezpośrednio.',
+    body: 'Jestem dostępny do ról Full-Stack, Backend (.NET / Java) oraz AI Engineer — stacjonarnie lub hybrydowo w Niemczech i Polsce albo zdalnie w Europie. Jeśli rekrutujesz lub chcesz porozmawiać o projekcie, napisz bezpośrednio.',
     copyEmail: 'Kopiuj adres',
     copiedEmail: 'Skopiowano',
-    availability: 'Okolice Getyngi, Niemcy (CET / CEST) · Obywatelstwo UE · Praca w Niemczech bez pozwolenia na pracę ani sponsoringu wizowego.',
+    availability: 'Polska i Niemcy (CET / CEST) · Obywatelstwo UE · Praca w UE bez pozwolenia na pracę ani sponsoringu wizowego.',
     elsewhere: [
       { label: 'GitHub', handle: 'github.com/SneakyAnimeow', href: 'https://github.com/SneakyAnimeow' },
       { label: 'LinkedIn', handle: 'linkedin.com/in/alex-kremer-dev', href: 'https://www.linkedin.com/in/alex-kremer-dev/' },
@@ -380,7 +380,7 @@ export const pl: SiteContent = {
   },
   footer: {
     copyright: '© 2026 Aleksander Kremer',
-    location: 'Okolice Getyngi, DE',
+    location: 'Polska i Niemcy',
     updated: 'Aktualizacja: gru 2026',
     backToTop: 'Do góry ↑',
   },
