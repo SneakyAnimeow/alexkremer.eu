@@ -372,7 +372,7 @@ export const pl: SiteContent = {
     body: 'Jestem dostępny do ról Full-Stack, Backend (.NET / Java) oraz AI Engineer — stacjonarnie lub hybrydowo w Niemczech i Polsce albo zdalnie w Europie. Jeśli rekrutujesz lub chcesz porozmawiać o projekcie, napisz bezpośrednio.',
     copyEmail: 'Kopiuj adres',
     copiedEmail: 'Skopiowano',
-    availability: 'Polska i Niemcy (CET / CEST) · Obywatelstwo UE · Praca w UE bez pozwolenia na pracę ani sponsoringu wizowego.',
+    availability: 'Polska i Niemcy (CET / CEST) · Obywatelstwo polskie · Praca w UE bez pozwolenia na pracę ani sponsoringu wizowego.',
     elsewhere: [
       { label: 'GitHub', handle: 'github.com/SneakyAnimeow', href: 'https://github.com/SneakyAnimeow' },
       { label: 'LinkedIn', handle: 'linkedin.com/in/alex-kremer-dev', href: 'https://www.linkedin.com/in/alex-kremer-dev/' },
